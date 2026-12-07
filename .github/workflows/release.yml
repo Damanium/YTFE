@@ -30,9 +30,9 @@ jobs:
     env:
       SIGNED: ${{ vars.SIGNPATH_ENABLED == 'true' }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      - uses: actions/setup-dotnet@v4
+      - uses: actions/setup-dotnet@v6
         with:
           dotnet-version: '10.0.x'
 
@@ -59,7 +59,7 @@ jobs:
       - name: Subir exe sin firmar
         if: env.SIGNED == 'true'
         id: unsigned
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: ytfe-unsigned
           path: publish/win-x64/YTFE.exe
@@ -95,12 +95,12 @@ jobs:
           "sha=$h" >> $env:GITHUB_OUTPUT
 
       - name: Atestación de procedencia (demuestra que el ZIP sale de este código)
-        uses: actions/attest-build-provenance@v2
+        uses: actions/attest-build-provenance@v4
         with:
           subject-path: ${{ steps.ver.outputs.name }}.zip
 
       - name: Guardar como artefacto de la ejecución
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: ${{ steps.ver.outputs.name }}
           path: |
