@@ -55,6 +55,9 @@ internal static class Strings
                            "There are downloads in progress. If you close the app they will be stopped and left paused; you can resume them when you reopen it.\n\nDo you want to exit?");
         Add("UpdateTools", "Actualizar herramientas", "Update tools");
         Add("Language", "Idioma", "Language");
+        Add("DonateButton", "Donar ahora", "Donate Now");
+        Add("DonateTip", "Donación voluntaria por PayPal (se abre en el navegador)",
+                         "Voluntary donation through PayPal (opens in your browser)");
         Add("HelpButton", "Ayuda", "Help");
         Add("HelpTitle", "Ayuda de YTFE", "YTFE Help");
         Add("HelpSearch", "Buscar en la ayuda…", "Search the help…");

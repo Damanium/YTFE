@@ -3,7 +3,7 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:loc="clr-namespace:YTFE.Localization"
         xmlns:inf="clr-namespace:YTFE.Infrastructure"
-        Title="YTFE" Icon="Assets/app.ico" Height="780" Width="940" MinHeight="640" MinWidth="780"
+        Title="YTFE" Icon="Assets/app.ico" Height="780" Width="940" MinHeight="640" MinWidth="820"
         Background="{DynamicResource AppBgBrush}"
         WindowStartupLocation="CenterScreen">
     <Window.InputBindings>
@@ -12,6 +12,36 @@
     <Window.Resources>
         <BooleanToVisibilityConverter x:Key="BoolToVis" />
         <inf:SiteLogoConverter x:Key="SiteLogo" />
+
+        <!-- Botón de donación con los colores clásicos de PayPal (iguales en tema claro y oscuro) -->
+        <Style x:Key="PayPalButton" TargetType="Button">
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="Pill" CornerRadius="17" Height="34" MinWidth="100" Padding="12,0"
+                                BorderThickness="1" BorderBrush="#E8940C">
+                            <Border.Background>
+                                <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                                    <GradientStop Color="#FFF0BE" Offset="0" />
+                                    <GradientStop Color="#FFD36B" Offset="0.5" />
+                                    <GradientStop Color="#FFAD33" Offset="1" />
+                                </LinearGradientBrush>
+                            </Border.Background>
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Pill" Property="BorderBrush" Value="#003087" />
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="Pill" Property="Opacity" Value="0.8" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
 
         <!-- Texto de ayuda dentro del campo de URL mientras está vacío -->
         <Style x:Key="UrlHintStyle" TargetType="TextBlock" BasedOn="{StaticResource Muted}">
@@ -86,6 +116,17 @@
                           SelectedItem="{Binding SelectedTheme}" DisplayMemberPath="Label" ToolTip="{loc:T Theme}" />
                 <ComboBox MinWidth="96" ItemsSource="{Binding Languages}" SelectedItem="{Binding SelectedLanguage}"
                           DisplayMemberPath="Label" ToolTip="{loc:T Language}" />
+                <Button Style="{StaticResource PayPalButton}" Margin="8,0,0,0" Command="{Binding DonateCommand}"
+                        ToolTip="{loc:T DonateTip}" AutomationProperties.Name="{loc:T DonateTip}">
+                    <StackPanel>
+                        <TextBlock HorizontalAlignment="Center" FontFamily="Verdana" FontSize="13" FontWeight="Bold"
+                                   FontStyle="Italic" LineHeight="15" LineStackingStrategy="BlockLineHeight">
+                            <Run Text="Pay" Foreground="#003087" /><Run Text="Pal" Foreground="#0079C1" />
+                        </TextBlock>
+                        <TextBlock Text="{loc:T DonateButton}" HorizontalAlignment="Center" FontSize="9.5" FontWeight="Bold"
+                                   Foreground="#003087" LineHeight="12" LineStackingStrategy="BlockLineHeight" />
+                    </StackPanel>
+                </Button>
             </StackPanel>
             <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                 <Image Source="Assets/logo.png" Width="46" Height="46" Margin="0,0,12,0"

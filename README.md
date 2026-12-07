@@ -47,14 +47,14 @@ You do not need to install Python, yt-dlp, ffmpeg or deno: the application downl
 Every release includes the ZIP's **SHA-256** (in the notes and in `SHA256SUMS.txt`). To check it:
 
 ```powershell
-Get-FileHash .\YTFE-1.1.1-win-x64.zip -Algorithm SHA256
+Get-FileHash .\YTFE-1.1.2-win-x64.zip -Algorithm SHA256
 ```
 
 And, if you have the [GitHub CLI](https://cli.github.com/), you can verify that the ZIP really came out of this
 repository (build provenance attestation, available on releases produced by the automated workflow):
 
 ```powershell
-gh attestation verify .\YTFE-1.1.1-win-x64.zip --repo Damanium/YTFE
+gh attestation verify .\YTFE-1.1.2-win-x64.zip --repo Damanium/YTFE
 ```
 
 ### If Windows blocks the application
@@ -249,8 +249,8 @@ src/YTFE/
 clean Windows machine, packages the ZIP, computes the SHA-256, generates the provenance attestation and creates the release:
 
 ```powershell
-git tag v1.1.1
-git push origin v1.1.1
+git tag v1.1.2
+git push origin v1.1.2
 ```
 
 It can also be launched by hand from the **Actions → Release → Run workflow** tab: it builds and leaves the ZIP as an

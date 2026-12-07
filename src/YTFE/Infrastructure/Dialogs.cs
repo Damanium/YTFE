@@ -32,6 +32,15 @@ public static class Dialogs
         _help.Show();
     }
 
+    private const string DonateUrl = "https://paypal.me/damanium";
+
+    /// <summary>Abre la página de donación voluntaria en el navegador.</summary>
+    public static void OpenDonation()
+    {
+        try { Process.Start(new ProcessStartInfo(DonateUrl) { UseShellExecute = true }); }
+        catch (Exception ex) { Error(ex.Message); }
+    }
+
     private const string FullListUrl = "https://github.com/yt-dlp/yt-dlp/blob/master/supportedsites.md";
 
     /// <summary>Ventana con los sitios más conocidos (con su logo) y un enlace a la lista completa de yt-dlp.</summary>

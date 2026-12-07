@@ -683,7 +683,7 @@ public static class HelpContent
         new("about",
             "Acerca de y créditos", "About and credits",
             """
-            **YTFE** · versión 1.1.1
+            **YTFE** · versión 1.1.2
             Creado por **Damanium** · Copyright © 2026 · Licencia MIT.
             Código abierto: [github.com/Damanium/YTFE](https://github.com/Damanium/YTFE)
             ¿Te resulta útil? Puedes apoyar el proyecto, sin ninguna obligación: [paypal.me/damanium](https://paypal.me/damanium)
@@ -705,7 +705,7 @@ public static class HelpContent
             A todas las personas que desarrollan y mantienen estos proyectos libres, sin los cuales esta aplicación no existiría.
             """,
             """
-            **YTFE** · version 1.1.1
+            **YTFE** · version 1.1.2
             Created by **Damanium** · Copyright © 2026 · MIT licence.
             Open source: [github.com/Damanium/YTFE](https://github.com/Damanium/YTFE)
             Find it useful? You can support the project, no strings attached: [paypal.me/damanium](https://paypal.me/damanium)

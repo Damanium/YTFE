@@ -159,6 +159,7 @@ public sealed class MainViewModel : ObservableObject
     public ICommand ClearFinishedCommand { get; }
     public ICommand ShowSitesCommand { get; } = new RelayCommand(_ => Dialogs.ShowSites());
     public ICommand ShowHelpCommand { get; } = new RelayCommand(_ => Dialogs.ShowHelp());
+    public ICommand DonateCommand { get; } = new RelayCommand(_ => Dialogs.OpenDonation());
 
     // --- Estado --------------------------------------------------------------
     public string Url
