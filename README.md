@@ -287,8 +287,10 @@ open-source projects** (SignPath Foundation). They are **disabled** until the fo
 4. Add to this README the **code signing policy** that SignPath requires and the sentence
    *"Free code signing provided by SignPath.io, certificate by SignPath Foundation"*.
 
-Alternatives if SignPath does not approve it: Azure Trusted Signing or a paid code-signing certificate;
-in both cases only the steps marked "Code signing" in the workflow change.
+Alternatives if SignPath does not approve it: a paid code-signing certificate or
+[Azure Artifact Signing](https://learn.microsoft.com/en-us/windows/apps/package-and-deploy/code-signing-options)
+(formerly Trusted Signing), which for individual developers is only available in the United States and Canada. In both
+cases only the steps marked "Code signing" in the workflow change.
 
 ---
 

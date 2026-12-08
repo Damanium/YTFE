@@ -287,8 +287,10 @@ proyectos de código abierto** (SignPath Foundation). Están **desactivados** ha
 4. Añadir a este README la **política de firma de código** que exige SignPath y la frase
    *«Free code signing provided by SignPath.io, certificate by SignPath Foundation»*.
 
-Alternativas si SignPath no lo aprueba: Azure Trusted Signing o un certificado de firma de código de pago;
-en ambos casos solo cambian los pasos marcados como «Firma de código» del flujo.
+Alternativas si SignPath no lo aprueba: un certificado de firma de código de pago o
+[Azure Artifact Signing](https://learn.microsoft.com/en-us/windows/apps/package-and-deploy/code-signing-options)
+(antes Trusted Signing), que para desarrolladores particulares solo está disponible en Estados Unidos y Canadá. En ambos
+casos solo cambian los pasos marcados como «Firma de código» del flujo.
 
 ---
 
