@@ -59,7 +59,7 @@ gh attestation verify .\YTFE-1.1.2-win-x64.zip --repo Damanium/YTFE
 
 ### If Windows blocks the application
 
-**The published versions are not digitally signed** (there are currently no plans to sign them). Windows distrusts programs without a signature
+**The published versions are not digitally signed** (an application to SignPath Foundation is being prepared; see the [Code signing policy](#code-signing-policy)). Windows distrusts programs without a signature
 or reputation, and can react in three different ways:
 
 | What you see | What it is | What to do |
@@ -201,7 +201,8 @@ Everything under `%LOCALAPPDATA%\YTFE\`:
 | `downloads.json` | Download list (saved automatically; restored on startup) |
 
 Downloads are saved in the folder you choose (by default `Videos\YTFE`) with the name `Title [id].ext`.
-To "start from scratch" just delete `%LOCALAPPDATA%\YTFE\`.
+To "start from scratch" just delete `%LOCALAPPDATA%\YTFE\`. To uninstall, delete that folder and the one where you
+extracted YTFE.
 
 ---
 
@@ -277,20 +278,50 @@ The workflow already includes the signing steps with [SignPath](https://signpath
 open-source projects** (SignPath Foundation). They are **disabled** until the following is done:
 
 1. **Apply for the certificate** from SignPath Foundation (the repository is public and the licence is MIT). Each project
-   is reviewed by hand; approval is not guaranteed. *Status: not requested; there are currently no plans to sign.*
+   is reviewed by hand; approval is not guaranteed. *Status: application in preparation.*
 2. In SignPath, create the project, a release signing policy and an artifact configuration that expects a
    ZIP with `YTFE.exe` at the root, and install its GitHub connector.
 3. In the repository (*Settings → Secrets and variables → Actions*):
    - **Secret** `SIGNPATH_API_TOKEN`
    - **Variables** `SIGNPATH_ORGANIZATION_ID`, `SIGNPATH_PROJECT_SLUG`, `SIGNPATH_SIGNING_POLICY_SLUG`
    - **Variable** `SIGNPATH_ENABLED` = `true` (the switch that turns signing on)
-4. Add to this README the **code signing policy** that SignPath requires and the sentence
-   *"Free code signing provided by SignPath.io, certificate by SignPath Foundation"*.
+4. Update the status in the [Code signing policy](#code-signing-policy) section.
 
 Alternatives if SignPath does not approve it: a paid code-signing certificate or
 [Azure Artifact Signing](https://learn.microsoft.com/en-us/windows/apps/package-and-deploy/code-signing-options)
 (formerly Trusted Signing), which for individual developers is only available in the United States and Canada. In both
 cases only the steps marked "Code signing" in the workflow change.
+
+---
+
+## Code signing policy
+
+> **Current status:** the published versions are **not signed yet**. This policy applies once SignPath Foundation
+> approves the project.
+
+Free code signing provided by [SignPath.io](https://about.signpath.io), certificate by
+[SignPath Foundation](https://signpath.org).
+
+- Committers and reviewers: [Damanium](https://github.com/Damanium)
+- Approvers: [Damanium](https://github.com/Damanium)
+
+Only binaries built from this repository by the [release workflow](.github/workflows/release.yml) are signed, and every
+signing request is approved by hand. The third-party tools YTFE downloads are not signed by this project.
+
+### Privacy policy
+
+YTFE has no telemetry, analytics or user accounts, and its author receives no data. It connects to the network in these
+cases:
+
+- **First start:** downloads yt-dlp, ffmpeg and deno from GitHub.
+- **Automatic check:** at startup, at most once every 24 h, yt-dlp looks on GitHub for a newer version of itself.
+- **Update tools button:** looks on GitHub for newer versions of the three tools and downloads them.
+- **Analyze and download:** connects to the site of the link you paste and to the servers that site uses.
+- **Browser cookies:** read only if you pick a browser in the **Cookies** selector, to make the request to that site.
+
+Settings and the download list (including links) stay on your computer, in `%LOCALAPPDATA%\YTFE\`. See also the
+[GitHub privacy statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement);
+each video site applies its own policy.
 
 ---
 

@@ -127,6 +127,8 @@ jobs:
             $notes += "> - **Smart App Control** o una política de empresa: no se puede saltar desde el aviso. Mira la sección *Si Windows bloquea la aplicación* del [README](https://github.com/Damanium/YTFE/blob/main/README.es.md)."
           }
           $notes += ""
+          $notes += "[Política de firma de código](https://github.com/Damanium/YTFE/blob/main/README.es.md#política-de-firma-de-código-code-signing-policy)"
+          $notes += ""
           $notes += "SHA-256 de ``$name.zip``:"
           $notes += ""
           $notes += '```'
@@ -148,6 +150,8 @@ jobs:
             $notes += "> - **SmartScreen** (""Windows protected your PC""): click *More info → Run anyway*."
             $notes += "> - **Smart App Control** or a company policy: it cannot be bypassed from the prompt. See the *If Windows blocks the application* section of the [README](https://github.com/Damanium/YTFE/blob/main/README.md)."
           }
+          $notes += ""
+          $notes += "[Code signing policy](https://github.com/Damanium/YTFE/blob/main/README.md#code-signing-policy)"
           $notes += ""
           $notes += "> **Use responsibly.** Download only content you have the right to download and respect each site's terms of use."
           Set-Content release-notes.md $notes -Encoding utf8

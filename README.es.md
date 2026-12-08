@@ -59,7 +59,7 @@ gh attestation verify .\YTFE-1.1.2-win-x64.zip --repo Damanium/YTFE
 
 ### Si Windows bloquea la aplicación
 
-**Las versiones publicadas no están firmadas digitalmente** (de momento no se prevé firmarlas). Windows desconfía de los programas sin firma
+**Las versiones publicadas no están firmadas digitalmente** (se está preparando la solicitud a SignPath Foundation; ver la [Política de firma de código](#política-de-firma-de-código-code-signing-policy)). Windows desconfía de los programas sin firma
 ni reputación, y puede reaccionar de tres formas distintas:
 
 | Qué ves | Qué es | Qué hacer |
@@ -201,7 +201,8 @@ Todo en `%LOCALAPPDATA%\YTFE\`:
 | `downloads.json` | Lista de descargas (se guarda sola; se restaura al abrir) |
 
 Las descargas se guardan en la carpeta que elijas (por defecto `Vídeos\YTFE`) con el nombre `Título [id].ext`.
-Para "empezar de cero" basta con borrar `%LOCALAPPDATA%\YTFE\`.
+Para "empezar de cero" basta con borrar `%LOCALAPPDATA%\YTFE\`. Para desinstalar, borra esa carpeta y la carpeta donde
+descomprimiste YTFE.
 
 ---
 
@@ -277,20 +278,52 @@ El flujo ya incluye los pasos de firma con [SignPath](https://signpath.org), que
 proyectos de código abierto** (SignPath Foundation). Están **desactivados** hasta que se complete esto:
 
 1. **Solicitar el certificado** a SignPath Foundation (el repositorio es público y la licencia, MIT). Cada proyecto
-   se revisa a mano; la aprobación no está garantizada. *Estado: no solicitada; de momento no se prevé firmar.*
+   se revisa a mano; la aprobación no está garantizada. *Estado: solicitud en preparación.*
 2. En SignPath, crear el proyecto, una política de firma de release y una configuración de artefacto que espere un
    ZIP con `YTFE.exe` en la raíz, e instalar su conector de GitHub.
 3. En el repositorio (*Settings → Secrets and variables → Actions*):
    - **Secreto** `SIGNPATH_API_TOKEN`
    - **Variables** `SIGNPATH_ORGANIZATION_ID`, `SIGNPATH_PROJECT_SLUG`, `SIGNPATH_SIGNING_POLICY_SLUG`
    - **Variable** `SIGNPATH_ENABLED` = `true` (el interruptor que activa la firma)
-4. Añadir a este README la **política de firma de código** que exige SignPath y la frase
-   *«Free code signing provided by SignPath.io, certificate by SignPath Foundation»*.
+4. Actualizar el estado en la sección [Política de firma de código](#política-de-firma-de-código-code-signing-policy).
 
 Alternativas si SignPath no lo aprueba: un certificado de firma de código de pago o
 [Azure Artifact Signing](https://learn.microsoft.com/en-us/windows/apps/package-and-deploy/code-signing-options)
 (antes Trusted Signing), que para desarrolladores particulares solo está disponible en Estados Unidos y Canadá. En ambos
 casos solo cambian los pasos marcados como «Firma de código» del flujo.
+
+---
+
+## Política de firma de código (Code signing policy)
+
+> **Estado actual:** las versiones publicadas **todavía no están firmadas**. Esta política se aplicará cuando SignPath
+> Foundation apruebe el proyecto.
+
+Free code signing provided by [SignPath.io](https://about.signpath.io), certificate by
+[SignPath Foundation](https://signpath.org).
+
+- Autores y revisores del código: [Damanium](https://github.com/Damanium)
+- Quien aprueba las firmas: [Damanium](https://github.com/Damanium)
+
+Solo se firman los binarios compilados desde este repositorio por el [flujo de release](.github/workflows/release.yml), y
+cada solicitud de firma se aprueba a mano. Las herramientas de terceros que descarga YTFE no las firma este proyecto.
+
+### Política de privacidad
+
+YTFE no tiene telemetría, analíticas ni cuentas de usuario, y su autor no recibe ningún dato. Se conecta a la red en
+estos casos:
+
+- **Primer arranque:** descarga yt-dlp, ffmpeg y deno desde GitHub.
+- **Comprobación automática:** al arrancar, como máximo una vez cada 24 h, yt-dlp busca en GitHub una versión nueva.
+- **Botón Actualizar herramientas:** busca en GitHub versiones nuevas de las tres herramientas y las descarga.
+- **Analizar y descargar:** se conecta al sitio del enlace que pegas y a los servidores que use ese sitio.
+- **Cookies del navegador:** solo se leen si eliges un navegador en el selector **Cookies**, para hacer la petición a ese
+  sitio.
+
+Los ajustes y la lista de descargas (con sus enlaces) se quedan en tu equipo, en `%LOCALAPPDATA%\YTFE\`. Consulta
+también la
+[declaración de privacidad de GitHub](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement);
+cada sitio de vídeo aplica la suya.
 
 ---
 
