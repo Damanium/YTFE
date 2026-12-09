@@ -2,6 +2,8 @@
 
 # YTFE
 
+![YTFE: ventana principal en tema oscuro](docs/screenshots/main-dark-es.png)
+
 Aplicación de escritorio para **Windows 10/11** que descarga vídeo y audio de internet con una interfaz gráfica.
 Por debajo usa [yt-dlp](https://github.com/yt-dlp/yt-dlp) (que admite YouTube y cientos de sitios más) y
 [ffmpeg](https://ffmpeg.org/) para convertir y unir los archivos.
@@ -59,7 +61,7 @@ gh attestation verify .\YTFE-1.1.2-win-x64.zip --repo Damanium/YTFE
 
 ### Si Windows bloquea la aplicación
 
-**Las versiones publicadas no están firmadas digitalmente** (la solicitud a SignPath Foundation está pendiente de respuesta; ver la [Política de firma de código](#política-de-firma-de-código-code-signing-policy)). Windows desconfía de los programas sin firma
+**Las versiones publicadas no están firmadas digitalmente** (SignPath Foundation rechazó la solicitud por ahora por falta de reputación del proyecto; ver la [Política de firma de código](#política-de-firma-de-código-code-signing-policy)). Windows desconfía de los programas sin firma
 ni reputación, y puede reaccionar de tres formas distintas:
 
 | Qué ves | Qué es | Qué hacer |
@@ -278,7 +280,9 @@ El flujo ya incluye los pasos de firma con [SignPath](https://signpath.org), que
 proyectos de código abierto** (SignPath Foundation). Están **desactivados** hasta que se complete esto:
 
 1. **Solicitar el certificado** a SignPath Foundation (el repositorio es público y la licencia, MIT). Cada proyecto
-   se revisa a mano; la aprobación no está garantizada. *Estado: solicitud enviada el 8 de diciembre de 2026, pendiente de respuesta.*
+   se revisa a mano; la aprobación no está garantizada. *Estado: solicitud enviada el 8 de diciembre de 2026 y rechazada
+   el 9 de diciembre por falta de reputación (el proyecto es nuevo y tiene pocas estrellas). Se volverá a solicitar cuando
+   el proyecto tenga más trayectoria.*
 2. En SignPath, crear el proyecto, una política de firma de release y una configuración de artefacto que espere un
    ZIP con `YTFE.exe` en la raíz, e instalar su conector de GitHub.
 3. En el repositorio (*Settings → Secrets and variables → Actions*):
@@ -296,8 +300,9 @@ casos solo cambian los pasos marcados como «Firma de código» del flujo.
 
 ## Política de firma de código (Code signing policy)
 
-> **Estado actual:** las versiones publicadas **todavía no están firmadas**. Esta política se aplicará cuando SignPath
-> Foundation apruebe el proyecto.
+> **Estado actual:** las versiones publicadas **todavía no están firmadas**. SignPath Foundation rechazó la primera
+> solicitud (9 de diciembre de 2026) por falta de reputación del proyecto. Esta política se aplicará si una solicitud
+> posterior es aprobada.
 
 Free code signing provided by [SignPath.io](https://about.signpath.io), certificate by
 [SignPath Foundation](https://signpath.org).

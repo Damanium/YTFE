@@ -2,6 +2,15 @@
 
 # YTFE
 
+![YTFE main window, light theme](docs/screenshots/main-light-en.png)
+
+<details>
+<summary>Dark theme</summary>
+
+![YTFE main window, dark theme](docs/screenshots/main-dark-en.png)
+
+</details>
+
 Desktop application for **Windows 10/11** that downloads video and audio from the internet through a graphical interface.
 Under the hood it uses [yt-dlp](https://github.com/yt-dlp/yt-dlp) (which supports YouTube and hundreds of other sites) and
 [ffmpeg](https://ffmpeg.org/) to convert and merge the files.
@@ -59,7 +68,7 @@ gh attestation verify .\YTFE-1.1.2-win-x64.zip --repo Damanium/YTFE
 
 ### If Windows blocks the application
 
-**The published versions are not digitally signed** (an application to SignPath Foundation is awaiting a reply; see the [Code signing policy](#code-signing-policy)). Windows distrusts programs without a signature
+**The published versions are not digitally signed** (SignPath Foundation turned down the application for now because the project does not yet have enough reputation; see the [Code signing policy](#code-signing-policy)). Windows distrusts programs without a signature
 or reputation, and can react in three different ways:
 
 | What you see | What it is | What to do |
@@ -278,7 +287,8 @@ The workflow already includes the signing steps with [SignPath](https://signpath
 open-source projects** (SignPath Foundation). They are **disabled** until the following is done:
 
 1. **Apply for the certificate** from SignPath Foundation (the repository is public and the licence is MIT). Each project
-   is reviewed by hand; approval is not guaranteed. *Status: application submitted on 8 December 2026, awaiting a reply.*
+   is reviewed by hand; approval is not guaranteed. *Status: application submitted on 8 December 2026 and rejected on 9 December for lack of
+   reputation (the project is new and has few stars). It will be resubmitted once the project has more of a track record.*
 2. In SignPath, create the project, a release signing policy and an artifact configuration that expects a
    ZIP with `YTFE.exe` at the root, and install its GitHub connector.
 3. In the repository (*Settings → Secrets and variables → Actions*):
@@ -296,8 +306,8 @@ cases only the steps marked "Code signing" in the workflow change.
 
 ## Code signing policy
 
-> **Current status:** the published versions are **not signed yet**. This policy applies once SignPath Foundation
-> approves the project.
+> **Current status:** the published versions are **not signed yet**. SignPath Foundation turned down the first
+> application (9 December 2026) for lack of project reputation. This policy will apply if a later application is approved.
 
 Free code signing provided by [SignPath.io](https://about.signpath.io), certificate by
 [SignPath Foundation](https://signpath.org).
