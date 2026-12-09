@@ -1,0 +1,25 @@
+# yaml-language-server: $schema=https://aka.ms/winget-manifest.defaultLocale.1.10.0.schema.json
+PackageIdentifier: Damanium.YTFE
+PackageVersion: 1.1.2
+PackageLocale: en-US
+Publisher: Damanium
+PublisherUrl: https://github.com/Damanium
+PublisherSupportUrl: https://github.com/Damanium/YTFE/issues
+Author: Damanium
+PackageName: YTFE
+PackageUrl: https://github.com/Damanium/YTFE
+License: MIT
+LicenseUrl: https://github.com/Damanium/YTFE/blob/main/LICENSE
+Copyright: Copyright (c) 2026 Damanium
+ShortDescription: A free, open-source graphical interface for yt-dlp on Windows.
+Description: YTFE puts a graphical interface on top of yt-dlp and ffmpeg. Choose video resolution up to 8K, container and codec, or download audio only (MP3, OGG, WAV, FLAC, M4A, Opus). It supports playlists, clip trimming, browser cookies, and pause/resume/retry for several simultaneous downloads. It downloads and updates yt-dlp, ffmpeg and deno by itself. No telemetry, no accounts. Available in English and Spanish, with light and dark themes.
+Moniker: ytfe
+Tags:
+- downloader
+- ffmpeg
+- video-downloader
+- yt-dlp
+- youtube-downloader
+ReleaseNotesUrl: https://github.com/Damanium/YTFE/releases/tag/v1.1.2
+ManifestType: defaultLocale
+ManifestVersion: 1.10.0

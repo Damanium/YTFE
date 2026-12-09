@@ -1,0 +1,32 @@
+{
+    "version": "1.1.2",
+    "description": "Free, open-source Windows GUI for yt-dlp: video up to 8K, audio (MP3/FLAC/Opus), playlists, pause/resume.",
+    "homepage": "https://github.com/Damanium/YTFE",
+    "license": "MIT",
+    "notes": "YTFE is not code-signed yet, so Windows SmartScreen may warn on first run. Each release ships a SHA-256 checksum and a build provenance attestation.",
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/Damanium/YTFE/releases/download/v1.1.2/YTFE-1.1.2-win-x64.zip",
+            "hash": "0c7e9c3672d71db564c131f9f6fc8dc309291c399e202016cc32c74338f001d7"
+        }
+    },
+    "extract_dir": "YTFE-1.1.2-win-x64",
+    "shortcuts": [
+        [
+            "YTFE.exe",
+            "YTFE"
+        ]
+    ],
+    "checkver": "github",
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/Damanium/YTFE/releases/download/v$version/YTFE-$version-win-x64.zip",
+                "hash": {
+                    "url": "$baseurl/SHA256SUMS.txt"
+                }
+            }
+        },
+        "extract_dir": "YTFE-$version-win-x64"
+    }
+}
