@@ -350,6 +350,8 @@ YTFE is just an interface; the work is done by projects from other people (also 
 - **[Simple Icons](https://github.com/simple-icons/simple-icons)**: site logos.
 - **.NET / WPF** ([dotnet/runtime](https://github.com/dotnet/runtime), [dotnet/wpf](https://github.com/dotnet/wpf)): Microsoft and the .NET community.
 
+**AI assistance.** YTFE was developed with the help of an AI assistant (Claude Code, by Anthropic), under the author's direction. The author decides the design and tests the application by hand; there are no automated tests yet (see [Known limitations](#known-limitations)).
+
 ## Support the project
 
 YTFE is free and will stay that way. If you find it useful and want to lend a hand, you can make a voluntary donation through [PayPal](https://paypal.me/damanium). It is not required and gives no advantage.
