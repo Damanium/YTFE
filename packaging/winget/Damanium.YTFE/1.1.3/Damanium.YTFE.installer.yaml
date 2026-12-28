@@ -1,0 +1,17 @@
+# yaml-language-server: $schema=https://aka.ms/winget-manifest.installer.1.10.0.schema.json
+PackageIdentifier: Damanium.YTFE
+PackageVersion: 1.1.3
+InstallerType: zip
+NestedInstallerType: portable
+NestedInstallerFiles:
+- RelativeFilePath: YTFE-1.1.3-win-x64\YTFE.exe
+  PortableCommandAlias: ytfe
+Commands:
+- ytfe
+ReleaseDate: 2026-12-28
+Installers:
+- Architecture: x64
+  InstallerUrl: https://github.com/Damanium/YTFE/releases/download/v1.1.3/YTFE-1.1.3-win-x64.zip
+  InstallerSha256: 1CBD6F9A98E2C1EFB7431813F547FA04D71DA6AEE2821395D1EA1CE795519225
+ManifestType: installer
+ManifestVersion: 1.10.0
