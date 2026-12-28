@@ -100,6 +100,10 @@ internal static class Strings
                             "Could not read the browser cookies. Close the browser and retry, or pick Firefox.");
         Add("CookiesSkippedNote", "No se pudieron leer las cookies del navegador: se usó sin ellas.",
                                   "Browser cookies could not be read: used without them.");
+        Add("ErrFfmpeg", "ffmpeg no funciona, así que no se pudo unir o convertir el archivo. Puede que Windows (Control inteligente de aplicaciones) lo esté bloqueando. Prueba «Actualizar herramientas» y reintenta.",
+                         "ffmpeg is not working, so the file could not be merged or converted. Windows (Smart App Control) may be blocking it. Try \"Update tools\" and retry.");
+        Add("ErrBot", "YouTube pide confirmar que no eres un bot. Suele ser temporal: espera unos minutos y reintenta. Si continúa, inicia sesión en Firefox y elígelo en «Cookies».",
+                      "YouTube asks to confirm you are not a bot. This is usually temporary: wait a few minutes and retry. If it persists, log in in Firefox and pick it under \"Cookies\".");
         Add("ErrDrm", "Este contenido tiene protección DRM y no se puede descargar.", "This content is DRM-protected and cannot be downloaded.");
         Add("ErrGeo", "Este vídeo no está disponible en tu país o región.", "This video is not available in your country or region.");
         Add("ErrUnsupported", "Este enlace no es de un sitio compatible o no apunta a un vídeo. Revisa la URL.",
@@ -151,7 +155,7 @@ internal static class Strings
 
         // ---- Gestor de herramientas ------------------------------------------
         Add("DlYtDlp", "Descargando yt-dlp…", "Downloading yt-dlp…");
-        Add("DlFfmpeg", "Descargando ffmpeg (~200 MB, solo la primera vez)…", "Downloading ffmpeg (~200 MB, first time only)…");
+        Add("DlFfmpeg", "Descargando ffmpeg (~115 MB)…", "Downloading ffmpeg (~115 MB)…");
         Add("DlDeno", "Descargando deno (necesario para YouTube)…", "Downloading deno (required for YouTube)…");
         Add("YtDlpInstalled", "yt-dlp instalado.", "yt-dlp installed.");
         Add("YtDlpUnchanged", "yt-dlp sin cambios.", "yt-dlp unchanged.");

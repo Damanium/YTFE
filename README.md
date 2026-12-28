@@ -56,14 +56,14 @@ You do not need to install Python, yt-dlp, ffmpeg or deno: the application downl
 Every release includes the ZIP's **SHA-256** (in the notes and in `SHA256SUMS.txt`). To check it:
 
 ```powershell
-Get-FileHash .\YTFE-1.1.2-win-x64.zip -Algorithm SHA256
+Get-FileHash .\YTFE-1.1.3-win-x64.zip -Algorithm SHA256
 ```
 
 And, if you have the [GitHub CLI](https://cli.github.com/), you can verify that the ZIP really came out of this
 repository (build provenance attestation, available on releases produced by the automated workflow):
 
 ```powershell
-gh attestation verify .\YTFE-1.1.2-win-x64.zip --repo Damanium/YTFE
+gh attestation verify .\YTFE-1.1.3-win-x64.zip --repo Damanium/YTFE
 ```
 
 ### If Windows blocks the application
@@ -90,8 +90,10 @@ entity or is not well known. It does not allow per-application exceptions. Your 
   just the same. That is why Microsoft recommends keeping SAC off on development machines.
 
 > **Note about the downloaded tools.** On first launch YTFE downloads `yt-dlp.exe`, `ffmpeg.exe` and
-> `deno.exe`, which are third-party programs and we are not their signers. With Smart App Control on they could
-> be blocked too. This has **not been verified** on a Windows with SAC enabled.
+> `deno.exe`, which are third-party programs and we are not their signers. With Smart App Control on they can
+> be blocked too. With SAC enabled (December 2026) it was verified that it blocked the daily ffmpeg builds YTFE used
+> up to 1.1.2, and that it allowed ffmpeg 9.1 from gyan.dev, the current source. Other versions could behave
+> differently.
 
 Whatever the case, always download from the official [Releases](https://github.com/Damanium/YTFE/releases) page
 and check the SHA-256.
@@ -109,7 +111,7 @@ dotnet run --project src\YTFE
 
 The executable ends up in `src\YTFE\bin\Debug\net10.0-windows\YTFE.exe`.
 
-**First launch:** it downloads `yt-dlp.exe` (~22 MB), `deno.exe` (~40 MB) and `ffmpeg` (~200 MB).
+**First launch:** it downloads `yt-dlp.exe` (~22 MB), `deno.exe` (~40 MB) and `ffmpeg` (~115 MB).
 You will see the progress in the status bar; until it finishes, the "Download" and "Analyze" buttons are disabled.
 Later launches are instant.
 
@@ -193,7 +195,7 @@ The bottom bar shows the installed versions (`yt-dlp · ffmpeg · deno`).
 - **yt-dlp** is checked on its own **at startup, at most once every 24 h**. YouTube changes often and
   breaks the extractors; if downloads start failing, updating is usually the fix.
 - The **Update tools** button updates yt-dlp, deno and ffmpeg, each one only if there is a newer version.
-  ffmpeg and deno are **not** updated automatically (they weigh ~200 MB and ~40 MB). It does not update while downloads are running.
+  ffmpeg and deno are **not** updated automatically (they weigh ~115 MB and ~40 MB). It does not update while downloads are running.
 - While updating, "Download" and "Analyze" are blocked.
 
 ---
@@ -259,8 +261,8 @@ src/YTFE/
 clean Windows machine, packages the ZIP, computes the SHA-256, generates the provenance attestation and creates the release:
 
 ```powershell
-git tag v1.1.2
-git push origin v1.1.2
+git tag v1.1.3
+git push origin v1.1.3
 ```
 
 It can also be launched by hand from the **Actions → Release → Run workflow** tab: it builds and leaves the ZIP as an
@@ -323,9 +325,10 @@ signing request is approved by hand. The third-party tools YTFE downloads are no
 YTFE has no telemetry, analytics or user accounts, and its author receives no data. It connects to the network in these
 cases:
 
-- **First start:** downloads yt-dlp, ffmpeg and deno from GitHub.
+- **First start:** downloads yt-dlp and deno from GitHub, and ffmpeg from gyan.dev.
 - **Automatic check:** at startup, at most once every 24 h, yt-dlp looks on GitHub for a newer version of itself.
-- **Update tools button:** looks on GitHub for newer versions of the three tools and downloads them.
+- **Update tools button:** looks for newer versions of the three tools (yt-dlp and deno on GitHub, ffmpeg on
+  gyan.dev) and downloads them.
 - **Analyze and download:** connects to the site of the link you paste and to the servers that site uses.
 - **Browser cookies:** read only if you pick a browser in the **Cookies** selector, to make the request to that site.
 
@@ -345,7 +348,7 @@ redistribute it, including for commercial purposes, keeping the copyright notice
 YTFE is just an interface; the work is done by projects from other people (also visible in the app: **Help → About and credits**):
 
 - **[yt-dlp](https://github.com/yt-dlp/yt-dlp)**: created by [pukkandan](https://github.com/pukkandan) and maintained by the yt-dlp contributors, based on [youtube-dl](https://github.com/ytdl-org/youtube-dl) (Ricardo Garcia and its community).
-- **[FFmpeg](https://github.com/FFmpeg/FFmpeg)** ([ffmpeg.org](https://ffmpeg.org)): the FFmpeg developers (founded by Fabrice Bellard); builds from [yt-dlp/FFmpeg-Builds](https://github.com/yt-dlp/FFmpeg-Builds).
+- **[FFmpeg](https://github.com/FFmpeg/FFmpeg)** ([ffmpeg.org](https://ffmpeg.org)): the FFmpeg developers (founded by Fabrice Bellard); builds from [gyan.dev](https://www.gyan.dev/ffmpeg/builds/).
 - **[Deno](https://github.com/denoland/deno)**: [Ryan Dahl](https://github.com/ry) and the Deno contributors.
 - **[Simple Icons](https://github.com/simple-icons/simple-icons)**: site logos.
 - **.NET / WPF** ([dotnet/runtime](https://github.com/dotnet/runtime), [dotnet/wpf](https://github.com/dotnet/wpf)): Microsoft and the .NET community.
@@ -363,7 +366,7 @@ The following is **not** covered by YTFE's MIT licence; each component keeps its
 | Component | Source | Licence |
 |---|---|---|
 | yt-dlp | github.com/yt-dlp/yt-dlp | Unlicense (public domain) |
-| ffmpeg (GPL build from yt-dlp/FFmpeg-Builds) | **downloaded at runtime** from its source | GPL |
+| ffmpeg (GPL build from gyan.dev) | **downloaded at runtime** from its source | GPL |
 | deno | github.com/denoland/deno | MIT |
 | Site logos (vector paths) | [Simple Icons](https://simpleicons.org) | CC0. Trademarks remain with their owners; they are used only to identify the site |
 
@@ -384,7 +387,7 @@ an installer, you would become a redistributor of it** and must comply with the 
 - Chrome/Edge/Brave cookies may not be readable while the browser is open; if that fails, it retries without cookies.
 - The executables are not signed, so Windows may block them (see [If Windows blocks the application](#if-windows-blocks-the-application)).
 - If a restored download is resumed before the initial tools check finishes, it could fail.
-- When checking ffmpeg/deno versions the unauthenticated GitHub API is used (60 requests/hour; enough).
+- When checking the deno version the unauthenticated GitHub API is used (60 requests/hour; enough).
 
 ## Pending ideas
 - Several URLs at once; speed limit; scheduling.

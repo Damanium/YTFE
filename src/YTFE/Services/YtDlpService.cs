@@ -81,6 +81,7 @@ public sealed class YtDlpService
         psi.ArgumentList.Add(url);
 
         string? filePath = null;
+        var outputMissing = false;
         var errors = new List<string>();
 
         using var proc = new Process { StartInfo = psi, EnableRaisingEvents = true };
@@ -99,7 +100,13 @@ public sealed class YtDlpService
             else if (line.StartsWith(IdPrefix, StringComparison.Ordinal))
                 onId(line[IdPrefix.Length..]);
             else if (line.StartsWith(FilePrefix, StringComparison.Ordinal))
+            {
                 filePath = line[FilePrefix.Length..];
+                // Sin ffmpeg, yt-dlp deja el vídeo y el audio en archivos sueltos, anuncia un archivo final
+                // que no existe y aun así termina con código 0. Se comprueba al recibir la ruta (y no al
+                // acabar) porque en una lista el usuario puede mover un archivo antes de que termine el resto.
+                if (!File.Exists(filePath)) outputMissing = true;
+            }
         };
         proc.ErrorDataReceived += (_, e) =>
         {
@@ -121,7 +128,10 @@ public sealed class YtDlpService
             proc.WaitForExit(); // vacía los buffers de salida asíncronos
 
             if (ct.IsCancellationRequested) return new(false, null, Loc.T("Cancelled"));
-            if (proc.ExitCode == 0) return new(true, filePath, null);
+            if (proc.ExitCode == 0)
+                return outputMissing
+                    ? new(false, null, ErrorHints.OutputMissing)
+                    : new(true, filePath, null);
 
             var err = errors.LastOrDefault(l => l.StartsWith("ERROR", StringComparison.OrdinalIgnoreCase))
                       ?? errors.LastOrDefault()

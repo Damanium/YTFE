@@ -15,9 +15,10 @@ public sealed record ToolVersions(string YtDlp, string Ffmpeg, string Deno);
 public sealed class ToolsManager
 {
     private const string YtDlpUrl = "https://github.com/yt-dlp/yt-dlp/releases/latest/download/yt-dlp.exe";
-    private const string FfmpegAsset = "ffmpeg-master-latest-win64-gpl.zip";
-    private const string FfmpegUrl = "https://github.com/yt-dlp/FFmpeg-Builds/releases/latest/download/" + FfmpegAsset;
-    private const string FfmpegApi = "https://api.github.com/repos/yt-dlp/FFmpeg-Builds/releases/latest";
+    // Versión estable de gyan.dev y no una compilación diaria: Smart App Control bloquea los .exe sin firma
+    // que aún no tienen reputación, y un archivo que cambia cada día no llega a tenerla.
+    private const string FfmpegUrl = "https://www.gyan.dev/ffmpeg/builds/ffmpeg-release-essentials.zip";
+    private const string FfmpegVersionUrl = "https://www.gyan.dev/ffmpeg/builds/release-version";
     private const string DenoUrl = "https://github.com/denoland/deno/releases/latest/download/deno-x86_64-pc-windows-msvc.zip";
     private const string DenoApi = "https://api.github.com/repos/denoland/deno/releases/latest";
 
@@ -216,20 +217,14 @@ public sealed class ToolsManager
         return Loc.T("DenoUpdated", latest);
     }
 
-    /// <summary>Actualiza ffmpeg solo si el build publicado es más reciente que el instalado.</summary>
+    /// <summary>Actualiza ffmpeg solo si la versión estable publicada es distinta de la instalada.</summary>
     public async Task<string> UpdateFfmpegAsync(CancellationToken ct = default)
     {
         var latest = await TryGetFfmpegStampAsync(ct)
             ?? throw new InvalidOperationException(Loc.T("FfmpegVersionUnknown"));
 
         var state = LoadState();
-        if (state.FfmpegStamp is null)
-        {
-            // Instalación anterior a este control: se asume actual y se toma como referencia.
-            state.FfmpegStamp = latest;
-            SaveState(state);
-            return Loc.T("FfmpegUpToDate");
-        }
+        // Sin marca, o con la fecha que guardaban las versiones anteriores (otro origen), se descarga de nuevo.
         if (state.FfmpegStamp == latest) return Loc.T("FfmpegUpToDate");
 
         Directory.CreateDirectory(ToolsDir);
@@ -256,17 +251,17 @@ public sealed class ToolsManager
         return string.Join(" · ", results);
     }
 
-    private async Task<string?> TryGetFfmpegStampAsync(CancellationToken ct)
+    /// <summary>Origen y versión publicada (p. ej. "gyan-9.1"), o null si no se pudo consultar.</summary>
+    private static async Task<string?> TryGetFfmpegStampAsync(CancellationToken ct)
     {
         try
         {
-            using var doc = JsonDocument.Parse(await Http.GetStringAsync(FfmpegApi, ct));
-            foreach (var a in doc.RootElement.GetProperty("assets").EnumerateArray())
-                if (a.GetProperty("name").GetString() == FfmpegAsset)
-                    return a.GetProperty("updated_at").GetString();
+            var version = (await Http.GetStringAsync(FfmpegVersionUrl, ct)).Trim();
+            // Debe ser un número de versión, no una página de error.
+            if (version.Length is > 0 and <= 20 && char.IsAsciiDigit(version[0])) return "gyan-" + version;
         }
-        catch (OperationCanceledException) { throw; }
-        catch { /* sin red o límite de la API de GitHub */ }
+        catch (OperationCanceledException) when (ct.IsCancellationRequested) { throw; }
+        catch { /* sin red o sitio caído */ }
         return null;
     }
 

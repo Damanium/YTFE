@@ -124,7 +124,7 @@ public sealed class DownloadItemViewModel : ObservableObject
         get
         {
             if (_state == DownloadState.Completed && _cookiesSkipped) return Loc.T("CookiesSkippedNote");
-            if (_state == DownloadState.Error) return ErrorHints.Describe(_error, !string.IsNullOrEmpty(_service.CookiesBrowser));
+            if (_state == DownloadState.Error) return ErrorHints.Describe(_error, !string.IsNullOrEmpty(_service.CookiesBrowser), _cookiesSkipped);
             if (_state is not (DownloadState.Downloading or DownloadState.Processing or DownloadState.Paused)) return "";
 
             var c = Loc.Instance.Culture;

@@ -32,7 +32,7 @@ public static class HelpContent
             > Si no quieres complicarte, deja todas las opciones como están: «Mejor disponible», MP4 y códec Automático dan un buen resultado en la mayoría de casos.
 
             ## El primer arranque
-            La primera vez que abres la aplicación se descargan tres herramientas (unos 260 MB en total): **yt-dlp**, **ffmpeg** y **deno**. Verás el progreso en la barra de estado de abajo. Mientras tanto, los botones **Descargar** y **Analizar** están desactivados. Los arranques siguientes son inmediatos.
+            La primera vez que abres la aplicación se descargan tres herramientas (unos 180 MB en total): **yt-dlp**, **ffmpeg** y **deno**. Verás el progreso en la barra de estado de abajo. Mientras tanto, los botones **Descargar** y **Analizar** están desactivados. Los arranques siguientes son inmediatos.
 
             ## Atajos útiles
             - **Enter**: descargar el enlace pegado.
@@ -54,7 +54,7 @@ public static class HelpContent
             > If you don't want to bother with settings, leave everything as it is: "Best available", MP4 and Automatic codec give a good result in most cases.
 
             ## The first launch
-            The first time you open the app, three tools are downloaded (about 260 MB in total): **yt-dlp**, **ffmpeg** and **deno**. You'll see the progress in the status bar at the bottom. Meanwhile, the **Download** and **Analyze** buttons are disabled. Later launches are instant.
+            The first time you open the app, three tools are downloaded (about 180 MB in total): **yt-dlp**, **ffmpeg** and **deno**. You'll see the progress in the status bar at the bottom. Meanwhile, the **Download** and **Analyze** buttons are disabled. Later launches are instant.
 
             ## Handy shortcuts
             - **Enter**: download the pasted link.
@@ -485,7 +485,7 @@ public static class HelpContent
 
             ## El botón «Actualizar herramientas»
             Actualiza yt-dlp, deno y ffmpeg, cada uno solo si hay una versión más nueva.
-            - ffmpeg (~200 MB) y deno (~40 MB) **no** se actualizan solos.
+            - ffmpeg (~115 MB) y deno (~40 MB) **no** se actualizan solos.
             - **No se actualiza** si hay descargas en curso: espera a que terminen.
             - Mientras actualiza, los botones Descargar y Analizar se bloquean unos instantes.
 
@@ -504,7 +504,7 @@ public static class HelpContent
 
             ## The "Update tools" button
             Updates yt-dlp, deno and ffmpeg, each only if a newer version exists.
-            - ffmpeg (~200 MB) and deno (~40 MB) are **not** updated automatically.
+            - ffmpeg (~115 MB) and deno (~40 MB) are **not** updated automatically.
             - It **won't update** while downloads are running: wait for them to finish.
             - While updating, the Download and Analyze buttons are blocked for a few moments.
 
@@ -683,7 +683,7 @@ public static class HelpContent
         new("about",
             "Acerca de y créditos", "About and credits",
             """
-            **YTFE** · versión 1.1.2
+            **YTFE** · versión 1.1.3
             Creado por **Damanium** · Copyright © 2026 · Licencia MIT.
             Código abierto: [github.com/Damanium/YTFE](https://github.com/Damanium/YTFE)
             ¿Te resulta útil? Puedes apoyar el proyecto, sin ninguna obligación: [paypal.me/damanium](https://paypal.me/damanium)
@@ -692,7 +692,7 @@ public static class HelpContent
 
             ## Herramientas que usa
             - [yt-dlp](https://github.com/yt-dlp/yt-dlp): el motor que encuentra y descarga los vídeos. Creado por [pukkandan](https://github.com/pukkandan) y mantenido por **los colaboradores de yt-dlp**, a partir de [youtube-dl](https://github.com/ytdl-org/youtube-dl) (de **Ricardo Garcia** y su comunidad). Licencia Unlicense.
-            - [FFmpeg](https://github.com/FFmpeg/FFmpeg): une imagen y sonido y convierte formatos. Es obra de **los desarrolladores de FFmpeg** (proyecto fundado por **Fabrice Bellard**). Se descarga la compilación de [yt-dlp/FFmpeg-Builds](https://github.com/yt-dlp/FFmpeg-Builds). Licencia GPL.
+            - [FFmpeg](https://github.com/FFmpeg/FFmpeg): une imagen y sonido y convierte formatos. Es obra de **los desarrolladores de FFmpeg** (proyecto fundado por **Fabrice Bellard**). Se descarga la compilación estable de [gyan.dev](https://www.gyan.dev/ffmpeg/builds/). Licencia GPL.
             - [Deno](https://github.com/denoland/deno): entorno de ejecución que yt-dlp necesita para YouTube. Creado por [Ryan Dahl](https://github.com/ry) y **los colaboradores de Deno** (Deno Land). Licencia MIT.
 
             ## Tecnología y recursos
@@ -705,7 +705,7 @@ public static class HelpContent
             A todas las personas que desarrollan y mantienen estos proyectos libres, sin los cuales esta aplicación no existiría.
             """,
             """
-            **YTFE** · version 1.1.2
+            **YTFE** · version 1.1.3
             Created by **Damanium** · Copyright © 2026 · MIT licence.
             Open source: [github.com/Damanium/YTFE](https://github.com/Damanium/YTFE)
             Find it useful? You can support the project, no strings attached: [paypal.me/damanium](https://paypal.me/damanium)
@@ -714,7 +714,7 @@ public static class HelpContent
 
             ## Tools it uses
             - [yt-dlp](https://github.com/yt-dlp/yt-dlp): the engine that finds and downloads the videos. Created by [pukkandan](https://github.com/pukkandan) and maintained by **the yt-dlp contributors**, based on [youtube-dl](https://github.com/ytdl-org/youtube-dl) (by **Ricardo Garcia** and its community). Unlicense.
-            - [FFmpeg](https://github.com/FFmpeg/FFmpeg): merges picture and sound and converts formats. The work of **the FFmpeg developers** (project founded by **Fabrice Bellard**). The build from [yt-dlp/FFmpeg-Builds](https://github.com/yt-dlp/FFmpeg-Builds) is downloaded. GPL licence.
+            - [FFmpeg](https://github.com/FFmpeg/FFmpeg): merges picture and sound and converts formats. The work of **the FFmpeg developers** (project founded by **Fabrice Bellard**). The stable build from [gyan.dev](https://www.gyan.dev/ffmpeg/builds/) is downloaded. GPL licence.
             - [Deno](https://github.com/denoland/deno): the runtime yt-dlp needs for YouTube. Created by [Ryan Dahl](https://github.com/ry) and **the Deno contributors** (Deno Land). MIT licence.
 
             ## Technology and resources
