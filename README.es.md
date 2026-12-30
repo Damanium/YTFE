@@ -73,6 +73,10 @@ ni reputación, y puede reaccionar de tres formas distintas:
 **Smart App Control (SAC)** es una protección de Windows 11 que bloquea todo programa que no esté firmado por una
 entidad de confianza o no sea conocido. No admite excepciones por aplicación. Tus opciones son:
 
+- **Esperar y volver a intentarlo** (lo menos arriesgado): una versión recién publicada puede bloquearse al principio y
+  funcionar más tarde sin cambiar nada. Con la 1.1.3 se comprobó en un equipo con SAC activado: bloqueada el día de su
+  publicación, al día siguiente el mismo archivo ya se abría. Lo más probable es que cambiara la valoración del
+  archivo en la nube de Microsoft, que SAC consulta; no hay un plazo garantizado y cada versión nueva puede empezar de cero.
 - **Desactivar Smart App Control** en *Seguridad de Windows → Control de aplicaciones y del navegador →
   Configuración de Smart App Control → Desactivado*. Mientras esté desactivado, el equipo queda **menos protegido**
   frente a programas desconocidos: hazlo solo si entiendes el riesgo y confías en el origen del programa. En las

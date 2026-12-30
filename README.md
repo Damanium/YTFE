@@ -80,6 +80,10 @@ or reputation, and can react in three different ways:
 **Smart App Control (SAC)** is a Windows 11 protection that blocks every program that is not signed by a trusted
 entity or is not well known. It does not allow per-application exceptions. Your options are:
 
+- **Wait and try again** (the least risky option): a newly published version may be blocked at first and work later
+  without any changes. This was observed with 1.1.3 on a machine with SAC enabled: blocked on the day it was
+  published, the same file opened the next day. The most likely reason is that the file's rating changed in Microsoft's
+  cloud, which SAC consults; there is no guaranteed timeframe, and each new version may start from scratch.
 - **Turn off Smart App Control** in *Windows Security → App & browser control →
   Smart App Control settings → Off*. While it is off, the machine is **less protected**
   against unknown programs: do it only if you understand the risk and trust the program's origin. On
